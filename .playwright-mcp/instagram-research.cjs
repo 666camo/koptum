@@ -1,0 +1,21 @@
+const {chromium}=require('C:/Users/secre/AppData/Local/npm-cache/_npx/9833c18b2d85bc59/node_modules/playwright');
+const fs=require('fs');
+(async()=>{
+ const b=await chromium.launch({channel:'chrome',headless:true});
+ const p=await b.newPage({viewport:{width:1440,height:1200}});
+ await p.goto('https://www.instagram.com/tuamuda.kopi/',{waitUntil:'domcontentloaded'});
+ await p.waitForTimeout(6000);
+ console.log('BUTTONS',await p.getByRole('button').evaluateAll(es=>es.map(e=>({text:e.innerText,label:e.getAttribute('aria-label'),html:e.innerHTML.slice(0,300)}))));
+ const close=p.locator('svg[aria-label="Close"]');
+ if(await close.count()) await close.first().click();
+ const more=p.getByText('more',{exact:true});
+ if(await more.count()) await more.first().click();
+ await p.waitForTimeout(1000);
+ const text=await p.locator('body').innerText();
+ console.log('PROFILE',text);
+ const links=await p.locator('a').evaluateAll(es=>es.map(e=>({text:e.innerText,url:e.href})).filter(e=>e.text||/\/p\/|\/reel\//.test(e.url)));
+ console.log('LINKS',JSON.stringify(links));
+ await p.screenshot({path:'D:/koptum/.playwright-mcp/tuamuda-instagram-profile.png',fullPage:true});
+ fs.writeFileSync('D:/koptum/.playwright-mcp/tuamuda-instagram-observations.json',JSON.stringify({source:p.url(),observedDate:'2026-11-03',text,links,images:await p.locator('img').evaluateAll(es=>es.map(e=>({alt:e.alt,src:e.src})))},null,2));
+ await b.close();
+})().catch(e=>{console.error(e);process.exit(1)});

@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "KopTum — Kopi Lintas Generasi",
+  description:
+    "Kopi lintas generasi: rasa klasik, harga asik. Temui KopTum di 8 titik ngopi Bukittinggi–Pasaman. Buka setiap hari 07.20–12.40 WIB.",
+  keywords: ["koptum", "kopi", "Bukittinggi", "Pasaman", "tuamuda kopi"],
+  openGraph: {
+    title: "KopTum — Kopi Lintas Generasi",
+    description: "Kopi lintas generasi di Bukittinggi–Pasaman. Rasa klasik, harga asik.",
+    type: "website",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="id" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{document.documentElement.dataset.theme=localStorage.getItem('koptum-theme')==='dark'?'dark':'light'}catch(e){}})()` }} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+
+      </head>
+      <body suppressHydrationWarning>{children}</body>
+    </html>
+  );
+}

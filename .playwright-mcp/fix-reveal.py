@@ -1,0 +1,3 @@
+from pathlib import Path
+p=Path('app/components/RevealText.tsx');s=p.read_text();s=s.replace('<span className="reveal-text" aria-label={text}>','<motion.span className="reveal-text" aria-label={text} initial={reduced ? false : "hidden"} whileInView="visible" viewport={{ once: true, amount: 0.2 }}>');s=s.replace('initial={reduced ? false : { y: "105%", opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, amount: 0.2 }}','variants={{ hidden: { y: "105%", opacity: 0 }, visible: { y: 0, opacity: 1 } }}');s=s.replace('  </span>;','  </motion.span>;');p.write_text(s)
+p=Path('app/globals.css');s=p.read_text();s+='\n.reveal-text { display: block; }\n';p.write_text(s)
