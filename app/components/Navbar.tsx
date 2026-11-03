@@ -1,13 +1,14 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import ThemeToggle from "./ThemeToggle";
 import { motion } from "motion/react";
 
 const navLinks = [
+  { label: "Pilihan rasa", href: "#bento" },
   { label: "Tentang", href: "#about" },
   { label: "Cerita KopTum", href: "#cerita" },
-  { label: "Pilihan rasa", href: "#bento" },
   { label: "Temukan KopTum", href: "#cta" },
 ];
 
@@ -15,11 +16,49 @@ const socials = [
   { label: "Instagram", href: "https://instagram.com/tuamuda.kopi" },
 ];
 
-export default function Navbar() {
-  const [open, setOpen] = useState(false);
+export default function Navbar({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+  const navigationRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [scrolled, setScrolled] = useState(false);
 
   const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    const menuButton = menuButtonRef.current;
+    const previousOverflow = root.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    root.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    menuButton?.focus({ preventScroll: true });
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onOpenChange(false);
+      }
+      if (event.key !== "Tab") return;
+      const controls = navigationRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+      if (!controls?.length) return;
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      root.style.overflow = previousOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      menuButton?.focus({ preventScroll: true });
+    };
+  }, [open, onOpenChange]);
 
   useEffect(() => {
     let previousY = window.scrollY;
@@ -30,43 +69,52 @@ export default function Navbar() {
       else if (Math.abs(y - previousY) >= 6) setHidden(y > previousY);
       if (Math.abs(y - previousY) >= 6 || y < 80) previousY = y;
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const handleNavClick = (href: string) => {
-    setOpen(false);
-    setTimeout(() => {
-      const el = document.querySelector(href);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }, 600);
+    onOpenChange(false);
+    // Wait for the dialog's scroll lock and background inert state to clear.
+    requestAnimationFrame(() => {
+      const el = document.getElementById(href.slice(1));
+      if (!el) return;
+      if (window.location.hash !== href) window.history.pushState(null, "", href);
+      el.setAttribute("tabindex", "-1");
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    });
   };
 
   return (
-    <>
+    <div ref={navigationRef} role={open ? "dialog" : undefined} aria-modal={open ? true : undefined} aria-label={open ? "Menu utama KopTum" : undefined}>
       {/* Navbar bar */}
       <nav
         className={`navbar${scrolled ? " scrolled" : ""}${hidden && !open ? " navbar-hidden" : ""}`}
       >
         <a
           className="navbar-logo"
-          href="#"
+          href="#sequence"
           onClick={(e) => {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            handleNavClick("#sequence");
           }}
         >
-          KopTum
+          <span className="navbar-logo-badge">
+            <Image src="/brand/koptum-original.jpg" alt="KopTum — beranda" width={864} height={864} unoptimized loading="eager" />
+          </span>
         </a>
 
         <div className="navbar-actions">
         <ThemeToggle />
         <button
+          ref={menuButtonRef}
           className={`menu-btn${open ? " open" : ""}`}
           aria-label={open ? "Tutup menu" : "Buka menu"}
           aria-expanded={open}
           aria-controls="main-menu"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => onOpenChange(!open)}
         >
           <span />
           <span />
@@ -76,7 +124,7 @@ export default function Navbar() {
       </nav>
 
       {/* Fullscreen overlay menu */}
-      <div id="main-menu" className={`fullscreen-menu${open ? " open" : ""}`} inert={!open} aria-hidden={!open}>
+      <div id="main-menu" className={`fullscreen-menu${open ? " open" : ""}`} inert={!open} aria-hidden={!open} data-lenis-prevent>
         <div className="fullscreen-menu-inner">
           {/* Big nav links */}
           <nav>
@@ -151,6 +199,6 @@ export default function Navbar() {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

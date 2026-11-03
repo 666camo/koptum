@@ -1,7 +1,7 @@
 const nav = [
+  { label: "Pilihan rasa", href: "#bento" },
   { label: "Tentang", href: "#about" },
   { label: "Cerita KopTum", href: "#cerita" },
-  { label: "Pilihan rasa", href: "#bento" },
   { label: "Temukan KopTum", href: "#cta" },
 ];
 

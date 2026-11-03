@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useCallback } from "react";
+import Image from "next/image";
 import { useMotionValue, useTransform, motion, useSpring } from "motion/react";
 
 const TOTAL_FRAMES = 192;
 
-function MagneticButton() {
+function MagneticButton({ label = "Pilih rasa kamu" }: { label?: string }) {
   const btnRef = useRef<HTMLDivElement>(null);
   const xSpring = useSpring(0, { stiffness: 200, damping: 20 });
   const ySpring = useSpring(0, { stiffness: 200, damping: 20 });
@@ -31,13 +32,13 @@ function MagneticButton() {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      <motion.a href="#cta"
+      <motion.a href="#bento"
         className="magnetic-btn"
         style={{ x: xSpring, y: ySpring }}
         whileTap={{ scale: 0.97 }}
       >
-        <span>Temukan KopTum</span>
-        <svg className="magnetic-btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={2}>
+        <span>{label}</span>
+        <svg className="magnetic-btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
           <path d="M4 16L16 4M16 4H8M16 4v8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </motion.a>
@@ -45,16 +46,12 @@ function MagneticButton() {
   );
 }
 
-interface SequenceScrollProps {
-  images: HTMLImageElement[];
-}
-
-export default function SequenceScroll({ images }: SequenceScrollProps) {
+export default function SequenceScroll() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const currentFrameRef = useRef(-1);
   const rafRef = useRef<number>(0);
-  const imagesRef = useRef<HTMLImageElement[]>(images);
+  const imagesRef = useRef<HTMLImageElement[]>([]);
 
   const progressMotion = useMotionValue(0);
 
@@ -66,10 +63,15 @@ export default function SequenceScroll({ images }: SequenceScrollProps) {
     if (!ctx) return;
 
     const idx = Math.min(Math.max(Math.round(frameIndex), 0), TOTAL_FRAMES - 1);
-    const img = imgs[idx];
-    if (!img || !img.complete || img.naturalWidth === 0) return;
+    let img = imgs[idx];
+    // Keep the scene visible while the requested frame is still downloading.
+    for (let distance = 1; !img && distance < TOTAL_FRAMES; distance++) {
+      img = imgs[idx - distance] || imgs[idx + distance];
+    }
+    if (!img) return;
 
-    const dpr = window.devicePixelRatio || 1;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const displayW = canvas.clientWidth;
     const displayH = canvas.clientHeight;
     if (displayW === 0 || displayH === 0) return;
@@ -94,7 +96,7 @@ export default function SequenceScroll({ images }: SequenceScrollProps) {
       const container = containerRef.current;
       if (container) {
         const rect = container.getBoundingClientRect();
-        const total = container.scrollHeight - window.innerHeight;
+        const total = container.scrollHeight - (canvasRef.current?.clientHeight || window.innerHeight);
         if (total > 0) {
           const progress = Math.min(Math.max(-rect.top / total, 0), 1);
           progressMotion.set(progress);
@@ -114,11 +116,56 @@ export default function SequenceScroll({ images }: SequenceScrollProps) {
   }, [drawFrame, progressMotion]);
 
   useEffect(() => {
-    imagesRef.current = images;
-    if (images.length > 0) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let stopLoading = () => {};
+    const start = () => {
+      stopLoading();
+      imagesRef.current = [];
       currentFrameRef.current = -1;
-    }
-  }, [images]);
+      canvasRef.current?.getContext("2d")?.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
+      if (reducedMotion.matches) return;
+
+      let stopped = false;
+      const pending = new Set<() => void>();
+      // Sparse keyframes cover the full scroll before filling in the sequence.
+      const queue = [...new Set([0, ...Array.from({ length: 12 }, (_, i) => i * 16), 191,
+        ...Array.from({ length: TOTAL_FRAMES }, (_, i) => i)])];
+      const load = (index: number) => new Promise<void>((resolve) => {
+        const img = new window.Image();
+        const finish = () => {
+          clearTimeout(timeout);
+          img.onload = img.onerror = null;
+          pending.delete(cancel);
+          if (!stopped && img.complete && img.naturalWidth > 0) {
+            imagesRef.current[index] = img;
+            currentFrameRef.current = -1;
+          }
+          resolve();
+        };
+        const cancel = () => { img.removeAttribute("src"); finish(); };
+        const timeout = window.setTimeout(cancel, 15000);
+        pending.add(cancel);
+        img.onload = img.onerror = finish;
+        img.src = `/sequence-webp/frame-${String(index + 1).padStart(3, "0")}.webp`;
+      });
+      const worker = async () => {
+        while (!stopped && queue.length) await load(queue.shift()!);
+      };
+      stopLoading = () => {
+        stopped = true;
+        for (const cancel of pending) cancel();
+      };
+      void load(queue.shift()!).then(() => {
+        if (!stopped) for (let i = 0; i < 4; i++) void worker();
+      });
+    };
+    start();
+    reducedMotion.addEventListener("change", start);
+    return () => {
+      stopLoading();
+      reducedMotion.removeEventListener("change", start);
+    };
+  }, []);
 
   useEffect(() => {
     const onResize = () => {
@@ -131,6 +178,7 @@ export default function SequenceScroll({ images }: SequenceScrollProps) {
   const op0 = useTransform(progressMotion, [0, 0.15, 0.22], [1, 1, 0]);
   const y0 = useTransform(progressMotion, [0, 0.22], [0, -30]);
   const pe0 = useTransform(op0, (v: number) => (v > 0.1 ? "auto" : "none"));
+  const visible0 = useTransform(op0, (v: number) => (v > 0.1 ? "visible" : "hidden"));
 
   const op1 = useTransform(progressMotion, [0.24, 0.31, 0.44, 0.51], [0, 1, 1, 0]);
   const y1 = useTransform(progressMotion, [0.24, 0.31, 0.44, 0.51], [30, 0, 0, -30]);
@@ -143,26 +191,29 @@ export default function SequenceScroll({ images }: SequenceScrollProps) {
   const op3 = useTransform(progressMotion, [0.82, 0.90, 1], [0, 1, 1]);
   const y3 = useTransform(progressMotion, [0.82, 0.90, 1], [30, 0, 0]);
   const pe3 = useTransform(op3, (v: number) => (v > 0.1 ? "auto" : "none"));
+  const visible3 = useTransform(op3, (v: number) => (v > 0.1 ? "visible" : "hidden"));
 
   return (
     <div ref={containerRef} className="sequence-container" id="sequence">
       <div className="sequence-sticky">
-        <canvas ref={canvasRef} className="sequence-canvas" />
+        <Image src="/sequence-webp/frame-001.webp" alt="" fill unoptimized
+          loading="eager" fetchPriority="high" sizes="100vw" style={{ objectFit: "cover" }} />
+        <canvas ref={canvasRef} className="sequence-canvas" aria-hidden="true" />
 
         <div className="sequence-overlay">
           <motion.div
             className="overlay-text center"
-            style={{ opacity: op0, y: y0, pointerEvents: pe0 }}
+            style={{ opacity: op0, y: y0, pointerEvents: pe0, visibility: visible0 }}
           >
             <span className="hero-eyebrow">Bukittinggi–Pasaman</span>
             <h1 className="hero-title">
-              Satu kopi untuk<br />
-              <span className="gold">Semua Generasi</span>
+              KopTum<br />
+              <span className="gold">Kopi Tua Muda</span>
             </h1>
             <p className="hero-sub">
-              Kopi lintas generasi.<br />
               Rasa klasik, harga asik.
             </p>
+            <div className="hero-menu-link"><MagneticButton label="Lihat menu" /></div>
           </motion.div>
 
           <motion.div
@@ -189,7 +240,7 @@ export default function SequenceScroll({ images }: SequenceScrollProps) {
 
           <motion.div
             className="overlay-text center"
-            style={{ opacity: op3, y: y3, pointerEvents: pe3 }}
+            style={{ opacity: op3, y: y3, pointerEvents: pe3, visibility: visible3 }}
           >
             <p className="cta-tagline">Waktunya ngopi</p>
             <h2 className="cta-heading">

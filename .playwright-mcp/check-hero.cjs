@@ -1,0 +1,13 @@
+const {chromium}=require('C:/Users/secre/AppData/Local/npm-cache/_npx/9833c18b2d85bc59/node_modules/playwright');
+const assert=require('node:assert/strict');
+(async()=>{const b=await chromium.launch({channel:'chrome'});
+const p=await b.newPage({viewport:{width:1440,height:900}});let held=[];let requested=[];let release=false;const errors=[];p.on('pageerror',e=>errors.push(e.message));
+await p.route('**/sequence-webp/*',async route=>{requested.push(route.request().url());if(!route.request().url().endsWith('001.webp')&&!release){held.push(route);return;}await route.continue();});
+await p.goto('http://localhost:3001',{waitUntil:'domcontentloaded'});await p.locator('.hero-title').waitFor();await p.waitForTimeout(1000);
+assert.equal(await p.locator('main').evaluate(e=>getComputedStyle(e).opacity),'1');assert.equal(await p.locator('.preloader').count(),0);assert.equal(held.length,4);await p.locator('img[src="/sequence-webp/frame-001.webp"]').evaluate(e=>e.decode());
+await p.screenshot({path:'D:/koptum/.playwright-mcp/hero-progressive.png'});
+await p.evaluate(()=>window.scrollTo(0,1800));await p.waitForTimeout(400);
+assert(await p.locator('canvas').evaluate(e=>e.getContext('2d').getImageData(e.width/2,e.height/2,1,1).data[3]>0));
+release=true;await Promise.all(held.map(r=>r.continue()));await p.waitForTimeout(4000);assert.deepEqual(errors,[]);console.log('Immediate hero, four pending requests, loaded-frame fallback and no runtime errors passed');await p.close();
+const reduced=await b.newPage({reducedMotion:'reduce',viewport:{width:390,height:844}});let frames=[];reduced.on('request',r=>{if(r.url().includes('/sequence-webp/'))frames.push(r.url())});await reduced.goto('http://localhost:3001');await reduced.waitForTimeout(800);assert.equal(frames.length,1);assert.equal(await reduced.locator('.hero-title').isVisible(),true);assert.equal(await reduced.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await reduced.close();console.log('Reduced motion requests only the poster; mobile has no overflow');
+const failed=await b.newPage();await failed.route('**/sequence-webp/*',r=>r.abort());await failed.goto('http://localhost:3001');assert.equal(await failed.locator('.hero-title').isVisible(),true);assert.equal(await failed.locator('main').evaluate(e=>getComputedStyle(e).opacity),'1');await failed.locator('.cart-scene').scrollIntoViewIfNeeded();assert.equal(await failed.locator('.cart-scene').isVisible(),true);console.log('All frame requests failing still leaves website usable');await b.close();})().catch(e=>{console.error(e);process.exit(1)});

@@ -1,39 +1,45 @@
-import RevealText from "./RevealText";
-import Image from "next/image";
+"use client";
 
-const moments = [
-  { src: "meracik-kopi", width: 526, height: 932, alt: "Tangan bersarung menuangkan minuman ke cup KopTum berisi es", caption: "Dari racikan ke tegukan." },
-  { src: "kopi-dan-matcha", width: 523, height: 931, alt: "Cup kopi dan matcha KopTum berjajar di atas meja racik", caption: "Kopi atau matcha, pilih teman ngobrolmu." },
-  { src: "detail-gerobak", width: 526, height: 933, alt: "Detail gerobak Tua Muda Kopi dengan ilustrasi lintas generasi dan papan menu", caption: "Kenali gerobaknya, temukan KopTum-nya." },
-  { src: "gerobak-koptum", width: 524, height: 934, alt: "Seseorang berdiri di samping gerobak KopTum di bawah payung krem", caption: "Sudut kecil untuk singgah." },
-  { src: "menu-di-gerobak", width: 521, height: 932, alt: "Seseorang menunjukkan papan menu KopTum dari belakang gerobak", caption: "Kenalan dulu dengan pilihan rasanya." },
-  { src: "momen-ngopi", width: 522, height: 934, alt: "Momen peracikan minuman dan interaksi dua orang di gerobak KopTum", caption: "Obrolan sehari-hari, ditemani kopi." },
+import { useRef } from "react";
+import Image from "next/image";
+import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
+import RevealText from "./RevealText";
+
+const scenes = [
+  { number: "01", title: "Pilih rasamu.", text: "Strong, Soft, Cokelat, atau Matcha. Mulai dari pilihan yang menemani momenmu hari ini.", src: "menu-di-gerobak", alt: "Papan menu diperlihatkan dari belakang gerobak KopTum", width: 521, height: 932, caption: "Cerita dimulai dari sebuah pilihan." },
+  { number: "02", title: "Diracik di gerobak.", text: "Cup disiapkan, minuman dituangkan. Lihat lebih dekat keseharian di balik meja KopTum.", src: "meracik-kopi", alt: "Proses menuangkan minuman ke dalam cup berisi es di gerobak KopTum", width: 526, height: 932, caption: "Dari meja racik, untuk waktu ngopimu." },
+  { number: "03", title: "Temani ceritamu.", text: "Singgah sebentar, saling menyapa, lalu lanjutkan harimu. Satu kopi untuk semua generasi.", src: "momen-ngopi", alt: "Dua orang berinteraksi di gerobak KopTum di bawah payung", width: 522, height: 934, caption: "Di bawah payung, cerita ikut mengalir." },
 ];
 
+function StoryScene({ scene }: { scene: typeof scenes[number] }) {
+  const ref = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const opacity = useTransform(scrollYProgress, [0, 0.18, 0.78, 1], [0.15, 1, 1, 0.15]);
+  const y = useTransform(scrollYProgress, [0, 0.2, 0.78, 1], [36, 0, 0, -36]);
+  const photoY = useTransform(scrollYProgress, [0, 1], [24, -24]);
+
+  return <article ref={ref} className="story-scene" aria-labelledby={`story-${scene.number}`}>
+    <motion.div className="story-copy" style={reduced ? undefined : { opacity, y }}>
+      <span className="story-number" aria-hidden="true">{scene.number}</span>
+      <h3 id={`story-${scene.number}`}>{scene.title}</h3>
+      <p>{scene.text}</p>
+    </motion.div>
+    <motion.figure className="story-photo" style={reduced ? undefined : { opacity, y: photoY }}>
+      <Image src={`/photos/${scene.src}.webp`} alt={scene.alt} width={scene.width} height={scene.height} sizes="(max-width: 600px) min(88vw, 320px), 350px" />
+      <figcaption>{scene.caption}</figcaption>
+    </motion.figure>
+  </article>;
+}
+
 export default function DocumentarySection() {
-  return (
-    <section id="cerita" className="documentary-section" aria-labelledby="documentary-title">
-      <div className="documentary-intro">
-        <div className="documentary-copy">
-          <p className="documentary-eyebrow">Sepotong keseharian KopTum</p>
-          <h2 id="documentary-title"><RevealText text="Cerita di balik gerobak." /></h2>
-          <p>Di bawah payung, di sela aktivitas sehari-hari. Ada kopi yang diracik, sapaan yang dibalas, dan cerita yang ikut mengalir.</p>
-          <p>Inilah KopTum dari dekat. Sederhana, hangat, dan jadi bagian dari momen ngopi kamu.</p>
-          <a className="documentary-link" href="#momen">Lihat momen KopTum <span aria-hidden="true">↓</span></a>
-        </div>
-        <figure className="documentary-feature">
-          <Image src="/photos/di-bawah-payung.webp" alt="Seseorang tersenyum di belakang gerobak Tua Muda Kopi di bawah payung besar berwarna krem" width={524} height={933} sizes="(max-width: 768px) 88vw, 40vw" />
-          <figcaption>Di bawah payung yang sama, cerita terus berganti.</figcaption>
-        </figure>
-      </div>
-      <div id="momen" className="documentary-gallery" aria-label="Dokumentasi keseharian KopTum">
-        {moments.map((moment, index) => (
-          <figure key={moment.src} className="documentary-moment">
-            <Image src={`/photos/${moment.src}.webp`} alt={moment.alt} width={moment.width} height={moment.height} sizes="(max-width: 768px) 42vw, 28vw" />
-            <figcaption><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{moment.caption}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
-  );
+  return <section id="cerita" className="story-section" aria-labelledby="documentary-title">
+    <header className="story-heading">
+      <p className="documentary-eyebrow">Tiga momen, satu cerita</p>
+      <h2 id="documentary-title"><RevealText text="Dari gerobak, jadi cerita." /></h2>
+      <p>KopTum dari dekat, lewat momen sehari-hari.</p>
+    </header>
+    <div id="momen">{scenes.map(scene => <StoryScene key={scene.number} scene={scene} />)}</div>
+    <a className="documentary-link story-next" href="#cta">Sekarang, waktunya mampir <span aria-hidden="true">↗</span></a>
+  </section>;
 }

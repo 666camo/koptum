@@ -1,0 +1,3 @@
+const sharp=require('sharp');const dir='C:/Users/secre/.codex/generated_images/01a19da8-53c3-7471-8b2d-51805d617366/';
+const files={matcha:'acdc6298-9f24-4438-affc-b6cab428b067',strong:'49605c1c-94cf-462a-b8ae-9e7a2a8a6d69',soft:'a177adce-3288-43b5-8efd-110d1256998a',cokelat:'8abb2208-c3df-461c-ad06-6dc3abdf5845',counter:'8705643f-34b7-4704-9d69-1e56cc5082a3'};
+(async()=>{for(const [name,id] of Object.entries(files)){const info=await sharp(dir+'exec-'+id+'.png').resize({width:name==='counter'?1600:720,withoutEnlargement:true}).webp({quality:85}).toFile('public/cart/'+name+'.webp');console.log(name,info.size)}})();

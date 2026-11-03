@@ -1,0 +1,2 @@
+from pathlib import Path
+p=Path('.playwright-mcp/check-stickers.cjs');s=p.read_text();s=s.replace("p.getByRole('radio',{name,exact:true}).check()", "p.locator('.cart-option').filter({has:p.getByRole('radio',{name:new RegExp(name,'i')})}).click()").replace("p.getByRole('radio',{name:'Soft',exact:true}).check()", "p.locator('.cart-option').filter({has:p.getByRole('radio',{name:/Soft/i})}).click()");p.write_text(s)

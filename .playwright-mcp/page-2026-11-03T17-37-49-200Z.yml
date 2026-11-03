@@ -1,0 +1,214 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - navigation [ref=e3]:
+      - link [ref=e4] [cursor=pointer]:
+        - /url: "#"
+        - img "KopTum — beranda" [ref=e6]
+      - generic [ref=e7]:
+        - button "Aktifkan tema gelap" [ref=e8] [cursor=pointer]
+        - button "Buka menu" [ref=e13] [cursor=pointer]
+    - generic [aria-hidden]:
+      - generic:
+        - navigation:
+          - list:
+            - listitem:
+              - link:
+                - /url: "#bento"
+                - text: Pilihan rasa Pilihan rasa
+            - listitem:
+              - link:
+                - /url: "#about"
+                - text: Tentang Tentang
+            - listitem:
+              - link:
+                - /url: "#cerita"
+                - text: Cerita KopTum Cerita KopTum
+            - listitem:
+              - link:
+                - /url: "#cta"
+                - text: Temukan KopTum Temukan KopTum
+        - generic:
+          - generic:
+            - link:
+              - /url: https://instagram.com/tuamuda.kopi
+              - text: Instagram
+          - generic:
+            - paragraph: Bukittinggi–Pasaman
+            - paragraph: Setiap hari · 07.20–12.40 WIB
+    - generic [ref=e18]:
+      - generic:
+        - generic [ref=e20]:
+          - generic [ref=e21]: Bukittinggi–Pasaman
+          - heading "KopTum Kopi Tua Muda" [level=1] [ref=e22]: KopTumKopi Tua Muda
+          - paragraph [ref=e23]: Rasa klasik, harga asik.
+        - generic:
+          - generic: "01"
+          - generic: Rasa klasik.Teman ngobrollintas generasi.
+          - paragraph: Satu kopi untuk semua generasi
+        - generic:
+          - generic: "02"
+          - generic: Cari rasayang kamusuka.
+          - paragraph: Strong · Soft · Cokelat · Matcha
+        - generic:
+          - paragraph: Waktunya ngopi
+          - heading "Ketemu di KopTum?" [level=2]: Ketemu diKopTum?
+          - link "Pilih rasa kamu" [ref=e25] [cursor=pointer]:
+            - /url: "#bento"
+    - generic [ref=e29]:
+      - region [ref=e30]:
+        - generic [ref=e31]:
+          - paragraph [ref=e32]: Mampir dulu, pilih rasamu
+          - heading [level=2] [ref=e33]:
+            - generic "Pilih rasa, mulai cerita." [ref=e34]:
+              - generic [ref=e36]: Pilih
+              - generic [ref=e38]: rasa,
+              - generic [ref=e40]: mulai
+              - generic [ref=e42]: cerita.
+          - paragraph [ref=e43]: Sentuh pilihan di papan menu. Cup favoritmu siap menemani.
+        - generic [ref=e44]:
+          - generic [ref=e45]:
+            - group "Pilih varian KopTum" [ref=e47]:
+              - generic [aria-hidden] [ref=e49]:
+                - text: MENU
+                - generic [ref=e50]: KOPI LINTAS GENERASI
+              - generic [ref=e51] [cursor=pointer]:
+                - radio "KOPTUM Strong" [ref=e52]
+                - generic [ref=e55]:
+                  - generic [ref=e56]: KOPTUM
+                  - text: Strong
+              - generic [ref=e57] [cursor=pointer]:
+                - radio "KOPTUM Soft" [ref=e58]
+                - generic [ref=e61]:
+                  - generic [ref=e62]: KOPTUM
+                  - text: Soft
+              - generic [ref=e63] [cursor=pointer]:
+                - radio "Cokelat" [ref=e64]
+                - generic [ref=e65]: Cokelat
+              - generic [ref=e68] [cursor=pointer]:
+                - radio "Matcha" [checked] [ref=e69]
+                - generic [ref=e70]: Matcha
+              - paragraph [ref=e73]: Satu kopi, semua generasi.
+            - group "Pilihan cup KopTum Matcha" [ref=e74]
+            - generic:
+              - generic: SEMUA RASA
+              - strong: Rp10.000
+              - generic: PER CUP
+            - generic [ref=e75]:
+              - generic [ref=e76]: EXTRA SHOT
+              - strong [ref=e77]: +Rp1.000 / shot
+              - generic [ref=e78]: Tambah espresso, tambah bold.
+          - generic [ref=e79]:
+            - text: Kenalan sama rasanya
+            - generic [ref=e80]:
+              - heading "Matcha" [level=3] [ref=e81]
+              - paragraph [ref=e82]: Rasa earthy yang khas dengan sentuhan creamy.
+            - generic [aria-hidden] [ref=e83]: KopTum
+        - paragraph [ref=e84]: Geser cup kiri / kanan, atau pilih di papan menu.
+      - region [ref=e85]:
+        - paragraph [ref=e86]: Tentang KopTum
+        - heading [level=2] [ref=e87]:
+          - generic "KopTum mengajak semua generasi untuk bertemu dan berbagi cerita lewat kopi." [ref=e88]:
+            - generic [ref=e90]: KopTum
+            - generic [ref=e92]: mengajak
+            - generic [ref=e94]: semua
+            - generic [ref=e96]: generasi
+            - generic [ref=e98]: untuk
+            - generic [ref=e100]: bertemu
+            - generic [ref=e102]: dan
+            - generic [ref=e104]: berbagi
+            - generic [ref=e106]: cerita
+            - generic [ref=e108]: lewat
+            - generic [ref=e110]: kopi.
+        - paragraph [ref=e111]: "Kopi lintas generasi: rasa klasik, harga asik. Dari Bukittinggi sampai Pasaman, temui KopTum untuk menemani waktu ngopi dan obrolan sehari-hari."
+      - region [ref=e112]:
+        - generic [ref=e113]:
+          - paragraph [ref=e114]: Tiga momen, satu cerita
+          - heading [level=2] [ref=e115]:
+            - generic "Dari gerobak, jadi cerita." [ref=e116]:
+              - generic [ref=e118]: Dari
+              - generic [ref=e120]: gerobak,
+              - generic [ref=e122]: jadi
+              - generic [ref=e124]: cerita.
+          - paragraph [ref=e125]: KopTum dari dekat, lewat momen sehari-hari.
+        - generic [ref=e126]:
+          - article [ref=e127]:
+            - generic [ref=e128]:
+              - text: "01"
+              - heading "Pilih rasamu." [level=3] [ref=e129]
+              - paragraph [ref=e130]: Strong, Soft, Cokelat, atau Matcha. Mulai dari pilihan yang menemani momenmu hari ini.
+            - figure "Cerita dimulai dari sebuah pilihan." [ref=e131]:
+              - img "Papan menu diperlihatkan dari belakang gerobak KopTum" [ref=e132]
+          - article [ref=e134]:
+            - generic [ref=e135]:
+              - text: "02"
+              - heading "Diracik di gerobak." [level=3] [ref=e136]
+              - paragraph [ref=e137]: Cup disiapkan, minuman dituangkan. Lihat lebih dekat keseharian di balik meja KopTum.
+            - figure "Dari meja racik, untuk waktu ngopimu." [ref=e138]:
+              - img "Proses menuangkan minuman ke dalam cup berisi es di gerobak KopTum" [ref=e139]
+          - article [ref=e141]:
+            - generic [ref=e142]:
+              - text: "03"
+              - heading "Temani ceritamu." [level=3] [ref=e143]
+              - paragraph [ref=e144]: Singgah sebentar, saling menyapa, lalu lanjutkan harimu. Satu kopi untuk semua generasi.
+            - figure "Di bawah payung, cerita ikut mengalir." [ref=e145]:
+              - img "Dua orang berinteraksi di gerobak KopTum di bawah payung" [ref=e146]
+        - link "Sekarang, waktunya mampir" [ref=e148] [cursor=pointer]:
+          - /url: "#cta"
+          - text: Sekarang, waktunya mampir
+          - generic [aria-hidden] [ref=e149]: ↗
+      - region [ref=e150]:
+        - heading "Sekilas KopTum" [level=2] [ref=e151]
+        - generic [ref=e152]:
+          - generic [ref=e153]:
+            - paragraph [ref=e154]: 8 titik
+            - heading "Ngopi dekat kamu" [level=3] [ref=e155]
+            - paragraph [ref=e156]: Bukittinggi–Pasaman
+          - generic [ref=e157]:
+            - paragraph [ref=e158]: Setiap hari
+            - heading "Waktu ngopi" [level=3] [ref=e159]
+            - paragraph [ref=e160]: 07.20–12.40 WIB
+          - generic [ref=e161]:
+            - paragraph [ref=e162]: Lintas generasi
+            - heading "Satu KopTum" [level=3] [ref=e163]
+            - paragraph [ref=e164]: Rasa klasik, harga asik.
+      - generic [ref=e167]:
+        - paragraph [ref=e168]: Bukittinggi–Pasaman
+        - heading "Ketemu di KopTum, yuk." [level=2] [ref=e169]: Ketemu diKopTum, yuk.
+        - paragraph [ref=e170]: Ada 8 titik ngopi KopTum di Bukittinggi–Pasaman. Temukan kabar titik ngopi dan pilihan rasa lewat Instagram kami.
+        - paragraph [ref=e171]: Buka setiap hari · 07.20–12.40 WIB
+        - link "Kunjungi @tuamuda.kopi" [ref=e172] [cursor=pointer]:
+          - /url: https://www.instagram.com/tuamuda.kopi/
+      - generic [ref=e176]:
+        - generic [ref=e177]:
+          - generic [ref=e178]:
+            - link "KopTum" [ref=e179] [cursor=pointer]:
+              - /url: "#sequence"
+            - paragraph [ref=e180]: Kopi lintas generasi.Rasa klasik, harga asik.
+          - generic [ref=e181]:
+            - generic [ref=e182]:
+              - heading "Jelajahi" [level=4] [ref=e183]
+              - list [ref=e184]:
+                - listitem [ref=e185]:
+                  - link "Pilihan rasa" [ref=e186] [cursor=pointer]:
+                    - /url: "#bento"
+                - listitem [ref=e187]:
+                  - link "Tentang" [ref=e188] [cursor=pointer]:
+                    - /url: "#about"
+                - listitem [ref=e189]:
+                  - link "Cerita KopTum" [ref=e190] [cursor=pointer]:
+                    - /url: "#cerita"
+                - listitem [ref=e191]:
+                  - link "Temukan KopTum" [ref=e192] [cursor=pointer]:
+                    - /url: "#cta"
+            - generic [ref=e193]:
+              - heading "Temui kami" [level=4] [ref=e194]
+              - paragraph [ref=e195]: Bukittinggi–Pasaman
+              - paragraph [ref=e196]: Setiap hari · 07.20–12.40 WIB
+            - generic [ref=e197]:
+              - heading "Tetap terhubung" [level=4] [ref=e198]
+              - link "@tuamuda.kopi ↗" [ref=e199] [cursor=pointer]:
+                - /url: https://www.instagram.com/tuamuda.kopi/
+        - generic [ref=e200]:
+          - paragraph [ref=e201]: © 2026 KopTum.
+          - paragraph [ref=e202]: Satu kopi untuk semua generasi.
+  - alert [ref=e203]
