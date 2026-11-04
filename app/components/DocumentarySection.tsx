@@ -35,7 +35,7 @@ function StoryScene({ scene }: { scene: typeof scenes[number] }) {
 export default function DocumentarySection() {
   return <section id="cerita" className="story-section" aria-labelledby="documentary-title">
     <header className="story-heading">
-      <p className="documentary-eyebrow">Tiga momen, satu cerita</p>
+      <p className="documentary-eyebrow"><span className="chapter-number">03</span> Tiga momen, satu cerita</p>
       <h2 id="documentary-title"><RevealText text="Dari gerobak, jadi cerita." /></h2>
       <p>KopTum dari dekat, lewat momen sehari-hari.</p>
     </header>

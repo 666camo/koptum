@@ -6,7 +6,7 @@ export default function CtaSection() {
       <Image className="cta-photo" src="/photos/momen-ngopi.webp" alt="" fill sizes="100vw" />
       <div className="cta-photo-shade" aria-hidden="true" />
       <div className="cta-section-inner">
-        <p className="cta-full-eyebrow">Bukittinggi–Pasaman</p>
+        <p className="cta-full-eyebrow"><span className="chapter-number">04</span> Waktunya mampir</p>
         <h2 className="cta-full-title">Ketemu di<br /><span>KopTum, yuk.</span></h2>
         <p className="cta-full-sub">
           Ada 8 titik ngopi KopTum di Bukittinggi–Pasaman.

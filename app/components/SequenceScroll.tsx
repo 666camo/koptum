@@ -202,18 +202,19 @@ export default function SequenceScroll() {
 
         <div className="sequence-overlay">
           <motion.div
-            className="overlay-text center"
+            className="overlay-text hero-intro"
             style={{ opacity: op0, y: y0, pointerEvents: pe0, visibility: visible0 }}
           >
             <span className="hero-eyebrow">Bukittinggi–Pasaman</span>
             <h1 className="hero-title">
-              KopTum<br />
+              <span className="hero-wordmark">KopTum</span>
               <span className="gold">Kopi Tua Muda</span>
             </h1>
             <p className="hero-sub">
               Rasa klasik, harga asik.
             </p>
-            <div className="hero-menu-link"><MagneticButton label="Lihat menu" /></div>
+            <div className="hero-menu-link"><MagneticButton label="Lihat menu" /><span className="hero-price">Rp10.000 <span>/ cup</span></span></div>
+            <div className="hero-scene-footer"><span>Dari gerobak, untuk semua generasi.</span><span>Gulir untuk kenalan <span aria-hidden="true">↓</span></span></div>
           </motion.div>
 
           <motion.div

@@ -30,7 +30,7 @@ export default function BentoSection() {
   return (
     <section id="bento" className="bento-section cart-section" aria-labelledby="rasa-title" style={{ "--flavor-glow": active.glow, "--flavor-ink": active.color, "--cup-direction": direction } as CSSProperties}>
       <div className="cart-heading">
-        <p className="bento-label">Mampir dulu, pilih rasamu</p>
+        <p className="bento-label"><span className="chapter-number">01</span> Mampir dulu, pilih rasamu</p>
         <h2 id="rasa-title" className="bento-title"><RevealText text="Pilih rasa, mulai cerita." /></h2>
         <p className="bento-intro">Sentuh pilihan di papan menu. Cup favoritmu siap menemani.</p>
       </div>
