@@ -4,7 +4,13 @@ import { useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import { useMotionValue, useTransform, motion, useSpring } from "motion/react";
 
-const TOTAL_FRAMES = 192;
+const TOTAL_FRAMES = 238;
+const KEYFRAME_COUNT = 13;
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function frameSrc(index: number) {
+  return `/sequence-webp/frame-${String(index + 1).padStart(3, "0")}.webp`;
+}
 
 function MagneticButton({ label = "Pilih rasa kamu" }: { label?: string }) {
   const btnRef = useRef<HTMLDivElement>(null);
@@ -116,7 +122,7 @@ export default function SequenceScroll() {
   }, [drawFrame, progressMotion]);
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reducedMotion = window.matchMedia(REDUCED_MOTION_QUERY);
     let stopLoading = () => {};
     const start = () => {
       stopLoading();
@@ -128,8 +134,11 @@ export default function SequenceScroll() {
       let stopped = false;
       const pending = new Set<() => void>();
       // Sparse keyframes cover the full scroll before filling in the sequence.
-      const queue = [...new Set([0, ...Array.from({ length: 12 }, (_, i) => i * 16), 191,
-        ...Array.from({ length: TOTAL_FRAMES }, (_, i) => i)])];
+      const keyframes = Array.from({ length: KEYFRAME_COUNT }, (_, index) =>
+        Math.round((index / (KEYFRAME_COUNT - 1)) * (TOTAL_FRAMES - 1)),
+      );
+      const allFrames = Array.from({ length: TOTAL_FRAMES }, (_, index) => index);
+      const queue = [...new Set([...keyframes, ...allFrames])];
       const load = (index: number) => new Promise<void>((resolve) => {
         const img = new window.Image();
         const finish = () => {
@@ -146,7 +155,7 @@ export default function SequenceScroll() {
         const timeout = window.setTimeout(cancel, 15000);
         pending.add(cancel);
         img.onload = img.onerror = finish;
-        img.src = `/sequence-webp/frame-${String(index + 1).padStart(3, "0")}.webp`;
+        img.src = frameSrc(index);
       });
       const worker = async () => {
         while (!stopped && queue.length) await load(queue.shift()!);
@@ -196,8 +205,11 @@ export default function SequenceScroll() {
   return (
     <div ref={containerRef} className="sequence-container" id="sequence">
       <div className="sequence-sticky">
-        <Image src="/sequence-webp/frame-001.webp" alt="" fill unoptimized
-          loading="eager" fetchPriority="high" sizes="100vw" style={{ objectFit: "cover" }} />
+        <picture>
+          <source media={REDUCED_MOTION_QUERY} srcSet={frameSrc(TOTAL_FRAMES - 1)} />
+          <Image src={frameSrc(0)} alt="" fill unoptimized
+            loading="eager" fetchPriority="high" sizes="100vw" style={{ objectFit: "cover" }} />
+        </picture>
         <canvas ref={canvasRef} className="sequence-canvas" aria-hidden="true" />
 
         <div className="sequence-overlay">

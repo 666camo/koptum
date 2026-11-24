@@ -22,6 +22,17 @@ export default function Navbar({ open, onOpenChange }: { open: boolean; onOpenCh
   const [scrolled, setScrolled] = useState(false);
 
   const [hidden, setHidden] = useState(false);
+  const [galleryVisible, setGalleryVisible] = useState(false);
+
+  useEffect(() => {
+    const gallery = document.getElementById("cerita");
+    if (!gallery) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setGalleryVisible(entry.isIntersecting);
+    });
+    observer.observe(gallery);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -91,7 +102,7 @@ export default function Navbar({ open, onOpenChange }: { open: boolean; onOpenCh
     <div ref={navigationRef} role={open ? "dialog" : undefined} aria-modal={open ? true : undefined} aria-label={open ? "Menu utama KopTum" : undefined}>
       {/* Navbar bar */}
       <nav
-        className={`navbar${scrolled ? " scrolled" : ""}${hidden && !open ? " navbar-hidden" : ""}`}
+        className={`navbar${scrolled ? " scrolled" : ""}${hidden && !open && !galleryVisible ? " navbar-hidden" : ""}`}
       >
         <a
           className="navbar-logo"

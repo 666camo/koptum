@@ -41,12 +41,6 @@
 .brand-ribbon > span:not(.ribbon-detail,.ribbon-flower) { font: 500 clamp(1.2rem, 2.5vw, 2rem)/1.2 var(--font-heading); white-space: nowrap; }
 .ribbon-flower { width: 28px; height: 28px; flex-shrink: 0; }
 .ribbon-detail { font: 600 0.6rem var(--font); letter-spacing: 0.16em; border-left: 1px solid #8e5d0066; padding-left: 3rem; }
-.cart-section { padding-block: var(--section-space) 4rem; background: var(--bg); }
-.cart-heading { padding-inline: var(--page-gutter); }
-.cart-heading .bento-label { justify-content: center; margin-bottom: 1.5rem; }
-.cart-heading .bento-title { font-size: var(--title-size); font-weight: 500; line-height: 1.08; letter-spacing: -0.035em; max-width: 850px; }
-.cart-heading .bento-intro { font-size: 1rem; max-width: 430px; margin: 1.5rem auto 0; line-height: 1.75; color: var(--text-muted); }
-.cart-selection { border-radius: var(--radius-small); }
 
 /* Spacious promise, followed by a closer, photographic documentary chapter. */
 .about-section { padding: var(--section-space) var(--page-gutter); border-top: 1px solid var(--border); }
@@ -99,8 +93,6 @@
   .stats-grid { gap: 2rem; }
 }
 @media(max-width: 600px) {
-  .cart-section { padding-bottom: 3.5rem; }
-  .cart-heading .bento-title { font-size: clamp(2.25rem, 9.5vw, 3.3rem); }
   .about-text { font-size: clamp(2.7rem, 11vw, 4rem); }
   .about-description { margin-top: 2rem; font-size: 1rem; }
   .story-heading { margin-bottom: 2.5rem; }
