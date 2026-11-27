@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
-import { useMotionValue, useTransform, motion, useSpring } from "motion/react";
+import { useMotionValue, useTransform, motion } from "motion/react";
 
 const TOTAL_FRAMES = 238;
 const KEYFRAME_COUNT = 13;
@@ -12,43 +12,11 @@ function frameSrc(index: number) {
   return `/sequence-webp/frame-${String(index + 1).padStart(3, "0")}.webp`;
 }
 
-function MagneticButton({ label = "Pilih rasa kamu" }: { label?: string }) {
-  const btnRef = useRef<HTMLDivElement>(null);
-  const xSpring = useSpring(0, { stiffness: 200, damping: 20 });
-  const ySpring = useSpring(0, { stiffness: 200, damping: 20 });
-
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (!btnRef.current) return;
-    const rect = btnRef.current.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    xSpring.set((e.clientX - cx) * 0.4);
-    ySpring.set((e.clientY - cy) * 0.4);
-  }, [xSpring, ySpring]);
-
-  const handleMouseLeave = useCallback(() => {
-    xSpring.set(0);
-    ySpring.set(0);
-  }, [xSpring, ySpring]);
-
+function MenuLink({ label = "Pilih rasa" }: { label?: string }) {
   return (
-    <div
-      ref={btnRef}
-      className="magnetic-btn-wrap"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-    >
-      <motion.a href="#bento"
-        className="magnetic-btn"
-        style={{ x: xSpring, y: ySpring }}
-        whileTap={{ scale: 0.97 }}
-      >
-        <span>{label}</span>
-        <svg className="magnetic-btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-          <path d="M4 16L16 4M16 4H8M16 4v8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </motion.a>
-    </div>
+    <a href="#bento" className="magnetic-btn">
+      <span>{label}</span><span aria-hidden="true">↓</span>
+    </a>
   );
 }
 
@@ -205,11 +173,10 @@ export default function SequenceScroll() {
   return (
     <div ref={containerRef} className="sequence-container" id="sequence">
       <div className="sequence-sticky">
-        <picture>
-          <source media={REDUCED_MOTION_QUERY} srcSet={frameSrc(TOTAL_FRAMES - 1)} />
+        <div className="sequence-poster">
           <Image src={frameSrc(0)} alt="" fill unoptimized
             loading="eager" fetchPriority="high" sizes="100vw" style={{ objectFit: "cover" }} />
-        </picture>
+        </div>
         <canvas ref={canvasRef} className="sequence-canvas" aria-hidden="true" />
 
         <div className="sequence-overlay">
@@ -225,28 +192,25 @@ export default function SequenceScroll() {
             <p className="hero-sub">
               Rasa klasik, harga asik.
             </p>
-            <div className="hero-menu-link"><MagneticButton label="Lihat menu" /><span className="hero-price">Rp10.000 <span>/ cup</span></span></div>
-            <div className="hero-scene-footer"><span>Dari gerobak, untuk semua generasi.</span><span>Gulir untuk kenalan <span aria-hidden="true">↓</span></span></div>
+            <div className="hero-menu-link"><MenuLink label="Lihat menu" /><span className="hero-price">Rp10.000 <span>/ cup</span></span></div>
           </motion.div>
 
           <motion.div
             className="overlay-text left"
             style={{ opacity: op1, y: y1, pointerEvents: pe1 }}
           >
-            <div className="slogan-number">01</div>
             <div className="slogan-text">
-              Rasa klasik.<br />Teman ngobrol<br />lintas generasi.
+              Kopi susu<br />dengan es.
             </div>
-            <p className="slogan-small">Satu kopi untuk semua generasi</p>
+            <p className="slogan-small">Dari gerobak KopTum</p>
           </motion.div>
 
           <motion.div
             className="overlay-text right"
             style={{ opacity: op2, y: y2, pointerEvents: pe2 }}
           >
-            <div className="slogan-number">02</div>
             <div className="slogan-text">
-              Cari rasa<br />yang kamu<br />suka.
+              Empat pilihan<br />di papan menu.
             </div>
             <p className="slogan-small">Strong · Soft · Cokelat · Matcha</p>
           </motion.div>
@@ -255,12 +219,11 @@ export default function SequenceScroll() {
             className="overlay-text center"
             style={{ opacity: op3, y: y3, pointerEvents: pe3, visibility: visible3 }}
           >
-            <p className="cta-tagline">Waktunya ngopi</p>
             <h2 className="cta-heading">
-              Ketemu di<br />
-              <span className="sequence-accent">KopTum?</span>
+              Mau coba<br />
+              <span className="sequence-accent">yang mana?</span>
             </h2>
-            <MagneticButton />
+            <MenuLink />
           </motion.div>
         </div>
       </div>

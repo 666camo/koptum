@@ -7,11 +7,9 @@
   display: grid;
   align-content: center;
   justify-items: center;
-  min-height: clamp(270px, 57svh, 560px);
+  min-height: clamp(195px, 32svh, 340px);
   text-align: center;
-  background: radial-gradient(ellipse at center, #201b15 12%, transparent 73%),
-    repeating-linear-gradient(90deg, transparent 0 53px, #ead8ae0a 53px 54px),
-    repeating-linear-gradient(0deg, transparent 0 53px, #ead8ae0a 53px 54px);
+  border-bottom: 1px solid #eed8ae36;
 }
 .photo-story-heading p { color: #e0bd82; font: 600 .75rem/1.5 var(--font); letter-spacing: .16em; text-transform: uppercase; }
 .photo-story-heading h2 { margin-top: 1rem; font: 500 clamp(2.8rem, 7vw, 7rem)/.98 var(--font-heading); letter-spacing: -.045em; }

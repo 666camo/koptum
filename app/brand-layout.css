@@ -1,0 +1,46 @@
+.footer-bottom a { color: var(--ink); text-decoration: none; font-size: .93rem; }
+.footer-bottom a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.sequence-poster { position: absolute; inset: 0; }
+.hero-intro .hero-title .gold { font-family: Georgia, serif; font-weight: 400; font-style: italic; }
+.hero-menu-link .magnetic-btn { gap: 1.25rem; }
+.gerobak-story {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  padding: clamp(3.5rem, 8vw, 8rem) var(--page-gutter);
+  gap: clamp(2.5rem, 7vw, 7rem); background: var(--surface); color: var(--ink);
+}
+.gerobak-story figure { max-width: 480px; width: 100%; }
+.gerobak-story img { width: 100%; display: block; object-fit: cover; }
+.gerobak-story img { aspect-ratio: 5 / 4; height: auto; object-position: center 58%; }
+.gerobak-story figcaption { padding-top: .65rem; font-size: .85rem; color: var(--text-muted); }
+.section-label { margin: 0 0 1.2rem; color: var(--brand-dark); font: 600 .75rem/1.5 var(--font); letter-spacing: .12em; text-transform: uppercase; }
+.gerobak-story h2, .visit-koptum h2 { margin: 0; font: 500 clamp(2.8rem, 5.2vw, 5.5rem)/1.03 var(--font-heading); letter-spacing: -.045em; }
+.gerobak-story h2 em, .visit-koptum h2 em { font-family: Georgia, serif; font-weight: 400; }
+.gerobak-story h2 + p { max-width: 40ch; margin: 1.45rem 0; font-size: 1.06rem; line-height: 1.65; color: var(--text-muted); }
+.gerobak-story a { display: inline-flex; min-height: 44px; align-items: center; gap: 1rem; color: var(--ink); text-underline-offset: .3em; }
+.footer-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer-col li a { display: inline-block; padding-block: .3rem; }
+.footer-logo { display: inline-block; width: 9rem; color: var(--brand-dark); }
+.footer-logo svg { display: block; width: 100%; height: auto; }
+.footer-col .footer-social { flex-direction: row; flex-wrap: wrap; gap: 0 .5rem; }
+.footer-social li { display: flex; align-items: center; gap: .5rem; }
+.footer-social li + li::before { content: ""; width: .18rem; height: .18rem; border-radius: 50%; background: var(--text-muted); }
+.footer-col .footer-social a { display: inline-flex; min-height: 44px; align-items: center; }
+@media (max-width: 768px) {
+  .hero-intro { padding-block: calc(var(--navbar-height) + 1rem) 3rem; }
+  .hero-intro .hero-eyebrow { margin-bottom: .6rem; }
+  .hero-wordmark { font-size: clamp(4.5rem, 16vw, 7rem); }
+  .hero-intro .hero-title .gold { margin-top: .3rem; }
+  .hero-intro .hero-sub, .hero-menu-link { margin-top: .9rem; }
+  .gerobak-story { grid-template-columns: 1fr; gap: 1.8rem; }
+  .gerobak-story figure { order: 1; max-width: none; }
+  .gerobak-story img { max-height: 420px; }
+  .footer-links { gap: 1.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sequence-overlay .overlay-text:not(.hero-intro) { display: none; }
+  .sequence-container { height: auto; }
+  .sequence-sticky { position: relative; }
+  .sequence-overlay .hero-intro { opacity: 1 !important; visibility: visible !important; transform: none !important; pointer-events: auto !important; }
+  .navbar, .fullscreen-menu, .menu-btn span { transition: none; }
+  .menu-nav-link, .menu-social-link { transform: none !important; opacity: 1 !important; }
+}

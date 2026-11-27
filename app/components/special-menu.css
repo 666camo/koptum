@@ -1,0 +1,110 @@
+.special-menu-catalog {
+  padding: var(--section-space) var(--page-gutter);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.special-menu-catalog img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.special-menu-title {
+  font: 500 var(--title-size)/1.04 var(--font-heading);
+  letter-spacing: -.045em;
+}
+
+.special-menu-title em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.special-menu-drinks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 2.5rem);
+  margin-top: clamp(1.5rem, 3vw, 3rem);
+  list-style: none;
+}
+
+.special-menu-drinks img,
+.special-menu-party img {
+  border-radius: var(--radius-small);
+}
+
+.special-menu-drinks h3 {
+  margin-top: 1rem;
+  font: 500 clamp(1.5rem, 3vw, 2.4rem)/1.15 var(--font-heading);
+  letter-spacing: -.035em;
+}
+
+.special-menu-drinks p,
+.special-menu-party p {
+  margin-top: .4rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.special-menu-party {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 7vw, 6rem);
+  margin-top: var(--section-space);
+  padding-top: var(--section-space);
+  border-top: 1px solid var(--border);
+}
+
+.special-menu-party em {
+  display: block;
+  color: var(--brand-dark);
+}
+
+.special-menu-party p {
+  margin-block: 1.25rem;
+}
+
+.special-menu-bottles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  column-gap: 1.5rem;
+  max-width: 24rem;
+}
+
+.special-menu-bottles li {
+  padding-block: .55rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+  .special-menu-drinks,
+  .special-menu-party {
+    grid-template-columns: 1fr;
+  }
+
+  .special-menu-drinks li {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    align-items: center;
+    gap: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .special-menu-drinks h3 {
+    margin-top: 0;
+  }
+
+  .special-menu-party {
+    margin-top: 2.5rem;
+    padding-top: 0;
+    border: 0;
+    gap: 1.5rem;
+  }
+
+  .special-menu-party em {
+    display: inline-block;
+  }
+}

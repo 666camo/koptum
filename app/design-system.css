@@ -22,19 +22,19 @@
 
 /* The first scene has a deliberate brand / supporting name / action hierarchy. */
 .sequence-overlay { background: linear-gradient(90deg, rgb(28 19 10 / 91%) 0%, rgb(28 19 10 / 66%) 38%, rgb(28 19 10 / 12%) 75%), linear-gradient(0deg, rgb(28 19 10 / 65%), transparent 25%); }
-.hero-intro { align-items: flex-start; text-align: left; padding-inline: var(--page-gutter); padding-block: 110px 90px; }
+.hero-intro { align-items: center; text-align: center; padding-inline: var(--page-gutter); padding-block: 110px 90px; }
 .hero-intro .hero-eyebrow { font-size: 0.7rem; line-height: 1.6; letter-spacing: 0.2em; margin-bottom: 1.75rem; }
-.hero-intro .hero-title { margin: 0; max-width: 68%; font-weight: 500; letter-spacing: -0.055em; line-height: 0.95; }
+.hero-intro .hero-title { margin: 0; max-width: 100%; font-weight: 500; letter-spacing: -0.055em; line-height: 0.95; }
 .hero-wordmark { display: block; font-size: clamp(6.5rem, 13vw, 12rem); }
 .hero-intro .hero-title .gold { display: block; font-size: clamp(2rem, 4.2vw, 4rem); letter-spacing: -0.025em; margin-top: 1rem; }
 .hero-intro .hero-sub { font-size: 1.05rem; margin-top: 1.75rem; }
-.hero-menu-link { display: flex; align-items: center; flex-wrap: wrap; gap: 1.4rem; margin-top: 2rem; }
+.hero-menu-link { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1.4rem; margin-top: 2rem; }
 .hero-menu-link .magnetic-btn { color: #352714; background: #ebc98a; }
 .hero-menu-link .magnetic-btn::before { background: #f8deb0; }
 .hero-price { font: 500 1rem var(--font); color: #f1eee7; }
 .hero-price > span { font-weight: 400; opacity: 0.75; font-size: 0.8rem; }
-.hero-scene-footer { position: absolute; bottom: 1.75rem; left: var(--page-gutter); right: var(--page-gutter); display: flex; justify-content: space-between; gap: 1rem; padding-top: 1rem; border-top: 1px solid #f1eee730; color: #f1eee7b3; font: 400 0.75rem/1.6 var(--font); letter-spacing: 0.025em; }
-.hero-scene-footer > span:last-child { white-space: nowrap; }
+
+
 
 /* A quiet, static sign joins the photographic opening to the cart. */
 .brand-ribbon { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 3vw, 3rem); padding: 1.35rem var(--page-gutter); color: #352714; background: #e8bf71; border-block: 1px solid #8e5d0030; }
@@ -83,8 +83,8 @@
   .hero-intro .hero-eyebrow { margin-bottom: 1.5rem; font-size: 0.6rem; }
   .hero-intro .hero-sub { font-size: 0.95rem; margin-top: 1.25rem; }
   .hero-menu-link { justify-content: center; gap: 1rem; margin-top: 1.5rem; }
-  .hero-scene-footer { bottom: 1.2rem; justify-content: center; }
-  .hero-scene-footer > span:first-child { display: none; }
+
+
   .ribbon-detail { display: none; }
   .brand-ribbon { gap: 1rem; padding-block: 1.2rem; }
   .ribbon-flower { width: 22px; height: 22px; }
@@ -112,7 +112,7 @@
   .hero-intro .hero-title .gold { font-size: clamp(1.5rem, 5.5vh, 2.4rem); margin-top: 0.5rem; }
   .hero-intro .hero-sub { margin-top: 1rem; }
   .hero-menu-link { margin-top: 1rem; }
-  .hero-scene-footer { bottom: 0.6rem; padding-top: 0.6rem; }
+
 }
 @media(prefers-reduced-motion: reduce) {
   .story-copy, .story-photo { opacity: 1 !important; transform: none !important; }

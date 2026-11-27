@@ -41,10 +41,10 @@ export default function DocumentarySection() {
     <section id="cerita" className="photo-story-section" aria-labelledby="documentary-title">
       <header className="photo-story-heading">
         <p>Galeri KopTum</p>
-        <h2 id="documentary-title">Dari gerobak,<br /><em>jadi cerita.</em></h2>
+        <h2 id="documentary-title">Di balik <em>gerobak.</em></h2>
       </header>
       <StickyScroll columns={columns} />
-      <a className="photo-story-next" href="#cta">Sekarang, waktunya mampir <span aria-hidden="true">↗</span></a>
+      <a className="photo-story-next" href="#cta">Lihat titik ngopi <span aria-hidden="true">↗</span></a>
     </section>
   );
 }

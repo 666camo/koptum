@@ -9,10 +9,10 @@ import matchaPhoto from "@/assets/kopi/matcha.png";
 import "./coffee-menu.css";
 
 const flavors = [
-  { id: "strong", description: "Kopi pekat dengan karakter rasa yang lebih bold.", name: "Strong", photo: strongPhoto, color: "#59321e", glow: "#c58b52" },
-  { id: "soft", description: "Kopi ringan dan creamy untuk momen santai.", name: "Soft", photo: softPhoto, color: "#80532e", glow: "#e0b982" },
-  { id: "cokelat", description: "Cokelat lembut dengan sensasi milky dan nutty yang seimbang.", name: "Cokelat", photo: cokelatPhoto, color: "#683b2c", glow: "#ba846b" },
-  { id: "matcha", description: "Rasa earthy yang khas dengan sentuhan creamy.", name: "Matcha", photo: matchaPhoto, color: "#4a592b", glow: "#b4c579" },
+  { id: "strong", description: "Kopi susu dengan rasa kopi yang lebih pekat.", name: "Strong", photo: strongPhoto, color: "#59321e", glow: "#c58b52" },
+  { id: "soft", description: "Kopi susu yang ringan dan lembut.", name: "Soft", photo: softPhoto, color: "#80532e", glow: "#e0b982" },
+  { id: "cokelat", description: "Cokelat susu dengan sedikit rasa kacang.", name: "Cokelat", photo: cokelatPhoto, color: "#683b2c", glow: "#ba846b" },
+  { id: "matcha", description: "Matcha dengan rasa teh yang khas dan susu yang lembut.", name: "Matcha", photo: matchaPhoto, color: "#4a592b", glow: "#b4c579" },
 ];
 
 export default function BentoSection() {
@@ -33,9 +33,8 @@ export default function BentoSection() {
     <section id="bento" className="coffee-showcase" aria-labelledby="rasa-title"
       style={{ "--flavor-ink": active.color, "--flavor-glow": active.glow, "--cup-direction": direction } as CSSProperties}>
       <div className="cart-scene">
-        <h2 id="rasa-title">Pilih rasa, mulai cerita.</h2>
+        <h2 id="rasa-title">Menu KopTum</h2>
         <div className="cart-stage">
-          <span className="flavor-backdrop" aria-hidden="true">{active.name}</span>
           <fieldset className="cart-menu">
             <legend className="sr-only">Pilih varian KopTum</legend>
             <div className="cart-menu-heading" aria-hidden="true">MENU<span>KOPI LINTAS GENERASI</span></div>

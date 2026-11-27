@@ -1,6 +1,8 @@
+import { openingDays, openingHours, totalLocations, visitArea } from "@/app/koptum-info";
+
 const facts = [
-  { value: "8 titik", label: "Ngopi dekat kamu", desc: "Bukittinggi–Pasaman" },
-  { value: "Setiap hari", label: "Waktu ngopi", desc: "07.20–12.40 WIB" },
+  { value: `${totalLocations} titik`, label: "Ngopi dekat kamu", desc: visitArea },
+  { value: openingDays, label: "Waktu ngopi", desc: openingHours },
   { value: "Lintas generasi", label: "Satu KopTum", desc: "Rasa klasik, harga asik." },
 ];
 

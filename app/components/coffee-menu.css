@@ -40,17 +40,6 @@
   gap: clamp(1rem, 3vw, 3rem);
   padding-block: clamp(3rem, 6vw, 5rem);
 }
-.flavor-backdrop {
-  position: absolute;
-  inset: 2% 0 auto;
-  z-index: -1;
-  text-align: center;
-  color: #fff1d714;
-  font: italic 400 clamp(9rem, 20vw, 20rem)/1 Georgia, serif;
-  letter-spacing: -.065em;
-  user-select: none;
-  pointer-events: none;
-}
 .cart-menu {
   min-width: 0;
   width: min(100%, 174px);
@@ -147,7 +136,6 @@
   .cart-selection p { grid-column: 1; margin: .5rem 0 0; font-size: .875rem; }
   .flavor-price { grid-area: 1 / 2; padding: 0; border: 0; }
   .cart-selection > small { grid-area: 2 / 2; }
-  .flavor-backdrop { font-size: 22vw; }
 }
 @media (prefers-reduced-motion: reduce) {
   .coffee-showcase, .cart-cup-image, .cart-cup-image.active { animation: none; transition: none; transform: none; }

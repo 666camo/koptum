@@ -8,35 +8,33 @@ import Navbar from "./components/Navbar";
 import AboutSection from "./components/AboutSection";
 import DocumentarySection from "./components/DocumentarySection";
 import BentoSection from "./components/BentoSection";
-import StatsSection from "./components/StatsSection";
+import SpecialMenu from "./components/SpecialMenu";
 import CtaSection from "./components/CtaSection";
 import Footer from "./components/Footer";
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
-  const rafIdRef = useRef<number>(0);
 
   useEffect(() => {
     window.history.scrollRestoration = "auto";
 
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function syncScrolling() {
+      lenisRef.current?.destroy();
+      lenisRef.current = null;
+      if (reducedMotion.matches) return;
 
-    lenisRef.current = lenis;
-
-    function raf(time: number) {
-      lenis.raf(time);
-      rafIdRef.current = requestAnimationFrame(raf);
+      const lenis = new Lenis({ autoRaf: true, duration: 1.2, smoothWheel: true });
+      if (document.querySelector('[aria-modal="true"]')) lenis.stop();
+      lenisRef.current = lenis;
     }
-    rafIdRef.current = requestAnimationFrame(raf);
 
+    syncScrolling();
+    reducedMotion.addEventListener("change", syncScrolling);
     return () => {
-      cancelAnimationFrame(rafIdRef.current);
-      lenis.destroy();
+      reducedMotion.removeEventListener("change", syncScrolling);
+      lenisRef.current?.destroy();
     };
   }, []);
 
@@ -50,15 +48,11 @@ export default function Home() {
       <Navbar open={menuOpen} onOpenChange={setMenuOpen} />
       <div inert={menuOpen}>
       <SequenceScroll />
-      <div className="-mt-[100vh] relative z-10">
-        <div className="brand-ribbon" aria-label="Rasa klasik, harga asik. Kopi lintas generasi.">
-          <span>Rasa klasik.</span><svg className="ribbon-flower" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5" /></svg><span>Harga asik.</span>
-          <span className="ribbon-detail" aria-hidden="true">KOPI LINTAS GENERASI</span>
-        </div>
+      <div className="relative z-10">
         <BentoSection />
+        <SpecialMenu />
         <AboutSection />
         <DocumentarySection />
-        <StatsSection />
         <CtaSection />
         <Footer />
       </div>
